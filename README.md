@@ -8,6 +8,24 @@ You point it at any model (via the **Anthropic** *or* **OpenAI** wire format), d
 
 Module path: `github.com/Autumn-27/norma` · Go 1.23+ (uses `iter`).
 
+## About this fork
+
+This repository is the canonical fork of Norma used by [klinux/artex](https://github.com/klinux/artex),
+an audited, security-hardened fork of the ARTEX pentest platform. It starts from Norma v0.4.12
+(commit `6f8b270`), which was reviewed together with ARTEX: no backdoor, hidden auth bypass,
+covert exfiltration or telemetry was found (see ARTEX's
+[fork security review](https://github.com/klinux/artex/blob/main/docs/fork-security-review.md)).
+
+- **Vendored, not fetched.** ARTEX builds against a copy of this tree in `third_party/norma`
+  (`replace github.com/Autumn-27/norma => ./third_party/norma`), so no build downloads Norma from
+  an upstream-controlled location. The module path is kept unchanged for that `replace`.
+- **Changes on top of v0.4.12:**
+  - the ripgrep npm auto-install is opt-in and pinned, instead of downloading at run time by
+    default;
+  - upstream tests that failed or depended on the environment are fixed (the `noa` adaptive
+    growth clamp, the streaming retry test's HTTP client).
+- **License:** Apache-2.0, unchanged (see [LICENSE](LICENSE)).
+
 ## Packages
 
 | Package | Responsibility |
